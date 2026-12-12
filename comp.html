@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live leaderboard · ShoreList UK</title>
+<meta name="description" content="Live comp leaderboard on ShoreList UK, the fishing diary for UK shore anglers.">
+<meta property="og:title" content="Live comp leaderboard · ShoreList UK">
+<meta property="og:description" content="See who's leading. Join in on ShoreList UK.">
+<meta property="og:image" content="https://troyfitz96-droid.github.io/shorelist/img/share.jpg">
+<meta name="apple-itunes-app" content="app-id=6775178533">
+<meta name="theme-color" content="#041120">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#041120;--deep:#071a2e;--panel:#0c2238;--line:#1b3550;--text:#f2f6f9;--muted:#9fb2c2;--accent:#4fc8e8;--gold:#e2b33c;--silver:#b8c4ce;--bronze:#c98a55}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--text);font:17px/1.5 'Source Serif 4',Georgia,serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:600}
+.brand img{width:34px;height:34px;border-radius:50%}
+.brand small{font-size:.6rem;letter-spacing:.18em;color:var(--muted);font-weight:400}
+.get{font-size:.9rem;border:1px solid var(--accent);color:var(--accent);padding:7px 14px;border-radius:6px;text-decoration:none}
+.hero{position:relative;border-radius:8px;overflow:hidden;min-height:270px;display:flex;flex-direction:column;justify-content:space-between;padding:18px;background:linear-gradient(135deg,#0c2a47,var(--navy)) center/cover}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(4,17,32,.45),rgba(4,17,32,.2) 38%,rgba(4,17,32,.95))}
+.hero>*{position:relative}
+.club{display:flex;align-items:center;gap:10px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.club img{width:34px;height:34px;border-radius:50%;border:2px solid #fff;object-fit:cover}
+.live{margin-left:auto;background:#e5484d;font-size:.65rem;letter-spacing:.12em;font-weight:700;padding:3px 8px;border-radius:3px}
+.foot{display:flex;align-items:flex-end;gap:14px}
+h1{font-size:clamp(1.9rem,6vw,2.7rem);line-height:1.05;margin:0 0 8px;font-weight:600;letter-spacing:-.01em}
+.sub{color:rgba(255,255,255,.72);font-size:.9rem}
+.sub i{display:block}
+.count{margin-left:auto;text-align:right;white-space:nowrap}
+.count b{display:block;font-size:2.8rem;line-height:1;color:var(--accent);font-weight:600}
+.count span{font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;margin-top:12px}
+.prize{display:flex;gap:12px;padding:13px 15px;border-color:rgba(226,179,60,.7)}
+.prize svg{flex:none;margin-top:2px}
+.label{font-size:.66rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.podium{display:flex;align-items:flex-end;gap:8px;padding:16px 10px 0}
+.step{flex:1;text-align:center;min-width:0}
+.av{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#1b3550;color:var(--accent);font-weight:700;border:3px solid}
+.step .name{font-weight:600;font-size:.9rem;margin:7px 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plinth{border-top:3px solid;display:flex;flex-direction:column;justify-content:center}
+.plinth b{font-size:1.5rem;line-height:1;font-weight:700}
+.plinth span{font-size:.7rem;color:var(--muted)}
+.row{display:flex;align-items:center;gap:12px;padding:11px 14px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.rank{width:26px;font-weight:700;color:var(--muted)}
+.row.top .rank{color:var(--accent)}
+.who{flex:1;min-width:0}
+.who b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who span{font-size:.8rem;color:var(--muted)}
+.score b{font-size:1.5rem;font-weight:700}
+.score span{font-size:.75rem;color:var(--muted);margin-left:3px}
+h2{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:26px 2px 0}
+.feed .row{align-items:flex-start}
+.feed time{font-size:.8rem;color:var(--muted);white-space:nowrap}
+.cta{text-align:center;padding:34px 0 10px}
+.cta p{color:var(--muted);margin:0 0 16px}
+.cta img{height:50px}
+.note{color:var(--muted);font-size:.82rem;font-style:italic;text-align:center;margin:14px 0 0}
+footer{color:var(--muted);font-size:.85rem;text-align:center;padding:26px 0 40px}
+footer a{color:var(--muted);margin:0 9px}
+.msg{text-align:center;padding:70px 0;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="./"><img src="logo.png" alt=""><span>ShoreList <small>UK</small></span></a>
+    <a class="get" href="https://apps.apple.com/gb/app/id6775178533">Get the app</a>
+  </div>
+  <div id="app"><p class="msg">Loading the leaderboard…</p></div>
+  <footer><a href="./">ShoreList UK</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></footer>
+</div>
+<script>
+const API = 'https://pezgnezkuvacqddbjbnk.supabase.co/rest/v1/rpc/comp_public_board';
+const KEY = 'sb_publishable_EOrPG2xIKq-wnzu8J0vqtw_TPSLXU95';
+const id = new URLSearchParams(location.search).get('c');
+const app = document.getElementById('app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = v => Number(v) % 1 === 0 ? String(Number(v)) : Number(v).toFixed(1);
+const unit = k => k === 'longest' ? 'cm' : k === 'most' ? 'fish' : 'species';
+const wins = d => d.kind === 'longest' ? 'longest ' + (d.target_species || 'fish') + ' wins'
+  : d.kind === 'most' ? 'most ' + (d.target_species || 'fish') + ' wins' : 'most species wins';
+const day = t => new Date(t).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'});
+function ago(t) {
+  const m = Math.max(0, Math.round((Date.now() - new Date(t)) / 60000));
+  if (m < 2) return 'Just now';
+  if (m < 60) return m + ' min ago';
+  if (m < 1440) return Math.round(m / 60) + ' hr ago';
+  if (m < 2880) return 'Yesterday';
+  return Math.round(m / 1440) + ' days ago';
+}
+function countdown(d) {
+  const now = Date.now(), s = new Date(d.starts_at), e = new Date(d.ends_at);
+  const span = ms => ms >= 1728e5 ? [Math.round(ms / 864e5), 'days'] : ms >= 36e5
+    ? [Math.floor(ms / 36e5) + 'h ' + Math.floor(ms % 36e5 / 6e4) + 'm', ''] : [Math.ceil(ms / 6e4) + 'm', ''];
+  if (now >= e) return ['Finished', '', false];
+  if (now < s) { const [v, u] = span(s - now); return [v, u ? 'days to go' : 'until the start', false]; }
+  const [v, u] = span(e - now); return [v, u ? 'days left' : 'left', true];
+}
+function render(d) {
+  document.title = d.title + ' · ShoreList UK';
+  const [cv, cl, live] = countdown(d);
+  const u = unit(d.kind), board = d.board || [], scored = board.filter(r => Number(r.score) > 0);
+  const lastDay = new Date(new Date(d.ends_at) - 1);
+  const colours = ['var(--gold)', 'var(--silver)', 'var(--bronze)'];
+  const step = (r, place) => r ? `<div class="step">
+      <span class="av" style="width:${place === 1 ? 70 : 54}px;height:${place === 1 ? 70 : 54}px;font-size:${place === 1 ? 1.6 : 1.2}rem;border-color:${colours[place - 1]}">${esc((r.name || '?')[0].toUpperCase())}</span>
+      <div class="name">${esc(r.name)}</div>
+      <div class="plinth" style="height:${[74, 58, 48][place - 1]}px;border-color:${colours[place - 1]};background:color-mix(in srgb,${colours[place - 1]} 16%,transparent)"><b>${num(r.score)}</b><span>${u}</span></div>
+    </div>` : '<div class="step"></div>';
+  let rank = 0;
+  const rows = board.map((r, i) => {
+    const prev = board[i - 1];
+    if (!prev || Number(prev.score) !== Number(r.score)) rank = i + 1;
+    const detail = d.kind === 'most' ? r.species + ' species' : r.fish + ' fish';
+    return `<div class="row ${rank <= 3 && Number(r.score) > 0 ? 'top' : ''}"><div class="rank">${Number(r.score) > 0 ? rank : '–'}</div>
+      <div class="who"><b>${esc(r.name)}</b><span>${detail}</span></div>
+      <div class="score"><b>${num(r.score)}</b><span>${u}</span></div></div>`;
+  }).join('');
+  const feed = (d.recent || []).map(f => `<div class="row"><div class="who"><b>${esc(f.name)}</b>
+      <span>${f.length_cm ? num(f.length_cm) + 'cm ' : ''}${esc(f.species)}</span></div><time>${ago(f.at)}</time></div>`).join('');
+  app.innerHTML = `
+    <div class="hero" ${d.banner_url ? `style="background-image:url('${encodeURI(d.banner_url)}')"` : ''}>
+      <div class="club">${d.club && d.club.photo_url ? `<img src="${encodeURI(d.club.photo_url)}" alt="">` : ''}<span>${esc(d.club ? d.club.name : '')}</span>${live ? '<span class="live">LIVE</span>' : ''}</div>
+      <div class="foot"><div><h1>${esc(d.title)}</h1>
+        <div class="sub">${day(d.starts_at)} – ${day(lastDay)}<i>${d.entrants} angler${d.entrants == 1 ? '' : 's'} in · ${esc(wins(d))}</i></div></div>
+        <div class="count"><b style="${cl ? '' : 'font-size:1.3rem'}">${cv}</b><span>${cl}</span></div></div>
+    </div>
+    ${d.prize ? `<div class="card prize"><svg width="22" height="22" viewBox="0 0 24 24" fill="#e2b33c"><path d="M19 5h-2V3H7v2H5a2 2 0 0 0-2 2v1a4 4 0 0 0 3.5 4 5 5 0 0 0 4.5 3v2H8v3h8v-3h-3v-2a5 5 0 0 0 4.5-3A4 4 0 0 0 21 8V7a2 2 0 0 0-2-2zM5 8V7h2v3a2 2 0 0 1-2-2zm14 0a2 2 0 0 1-2 2V7h2z"/></svg>
+      <div><div class="label">The prize</div>${esc(d.prize)}</div></div>` : ''}
+    ${scored.length >= 3 ? `<div class="card podium">${step(scored[1], 2)}${step(scored[0], 1)}${step(scored[2], 3)}</div>` : ''}
+    <h2>Leaderboard</h2>
+    <div class="card">${rows || '<div class="row"><div class="who"><span>Nobody has joined yet.</span></div></div>'}</div>
+    ${feed ? `<h2>Latest fish</h2><div class="card feed">${feed}</div>` : ''}
+    <p class="note">Updates every minute. Names and scores only: photos and places stay in the app.</p>
+    <div class="cta"><p>Want in? Get ShoreList UK and join ${esc(d.club ? d.club.name : 'the club')}.</p>
+      <a href="https://apps.apple.com/gb/app/id6775178533"><img src="img/app-store-badge.svg" alt="Download on the App Store"></a></div>`;
+}
+async function load() {
+  if (!/^[0-9a-f-]{36}$/i.test(id || '')) { app.innerHTML = '<p class="msg">That link doesn\'t point to a comp.</p>'; return; }
+  try {
+    const r = await fetch(API, {method: 'POST', headers: {apikey: KEY, 'Content-Type': 'application/json'}, body: JSON.stringify({p_comp: id})});
+    const d = await r.json();
+    if (!r.ok || !d) { app.innerHTML = '<p class="msg">This comp doesn\'t have a public leaderboard.</p>'; return; }
+    render(d);
+  } catch (e) {
+    if (!app.querySelector('.hero')) app.innerHTML = '<p class="msg">Couldn\'t load the leaderboard. Check your connection and refresh.</p>';
+  }
+}
+load(); setInterval(load, 60000);
+</script>
+</body>
+</html>
