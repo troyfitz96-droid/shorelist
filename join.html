@@ -6,7 +6,11 @@
 <title>Join a club on ShoreList UK</title>
 <meta name="description" content="You've been invited to a club on ShoreList UK.">
 <meta property="og:title" content="You've been invited to a club on ShoreList UK">
-<meta property="og:description" content="Tap to join the club and its species comp.">
+<meta property="og:description" content="Join the club on ShoreList UK, the fishing log for UK shore anglers.">
+<meta property="og:image" content="https://shorelist.uk/img/share.jpg">
+<meta property="og:url" content="https://shorelist.uk/join.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root { --bg:#0b1b2e; --panel:rgba(255,255,255,.07); --line:rgba(255,255,255,.14);
           --text:#f3f6fa; --soft:#a9b8c9; --accent:#4fb3d9; }
@@ -22,6 +26,7 @@
          color:#05203a; font:600 17px/1 system-ui, -apple-system, sans-serif; text-decoration:none; }
   .code { font:700 30px/1 ui-monospace, Menlo, monospace; letter-spacing:6px; margin:6px 0 4px; }
   .small { font-size:14px; margin-top:22px; }
+  .btn.ghost { background:transparent; border:1px solid var(--line); color:var(--text); margin-top:10px; }
   hr { border:0; border-top:1px solid var(--line); margin:24px 0 18px; }
 </style>
 </head>
@@ -31,12 +36,29 @@
   <p>You've been invited to a club on ShoreList UK.</p>
   <a class="btn" id="open" href="shorelist://join">Open in ShoreList</a>
   <hr>
+  <div id="bycode">
   <p style="margin-bottom:4px">Or enter this code in the app<br>(Community &rsaquo; Clubs &rsaquo; Join with a code):</p>
   <div class="code" id="code">&mdash;</div>
-  <p class="small">Not got ShoreList yet? It's being tested at the moment. Ask whoever sent you this link to get you on the test, then come back and tap the button.</p>
+  </div>
+  <div id="byname" hidden>
+  <p style="margin-bottom:4px">In the app, go to Community &rsaquo; Clubs and find</p>
+  <div class="code" id="name" style="letter-spacing:0;font-family:inherit"></div>
+  </div>
+  <p class="small">Not got ShoreList yet?</p>
+  <a class="btn ghost" href="https://apps.apple.com/gb/app/id6775178533">Get it on the App Store</a>
+  <p class="small">On Android it's still being tested. Ask whoever sent you this link to get you on the test, then come back and enter the code.</p>
 </main>
 <script>
   var c = (new URLSearchParams(location.search).get('c') || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 12);
+  var n = (new URLSearchParams(location.search).get('n') || '').trim().slice(0, 40);
+  if (!c && n) {
+    document.getElementById('bycode').hidden = true;
+    document.getElementById('byname').hidden = false;
+    document.getElementById('name').textContent = n;
+    if (/Android/i.test(navigator.userAgent)) {
+      document.getElementById('open').href = 'intent://join#Intent;scheme=shorelist;package=uk.shorelist.app;end';
+    }
+  }
   if (c) {
     document.getElementById('code').textContent = c;
     var a = document.getElementById('open');
